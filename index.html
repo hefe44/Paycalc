@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152238">
+<meta name="description" content="Springs Auto Sales paycheck calculator">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Payday Calculator</title>
+<style>
+:root{color-scheme:light;--ink:#172337;--muted:#657187;--line:#e2e7ef;--bg:#f3f6fa;--card:#fff;--accent:#1c6b50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:560px;margin:auto;padding:22px 16px 36px}
+header{margin:4px 2px 18px}h1{font-size:27px;line-height:1.15;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px;letter-spacing:.07em;font-weight:650}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 3px 14px #1723370a}
+label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:0 0 6px}
+input{width:100%;font:inherit;border:1px solid #cbd4e1;border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink);min-height:48px}
+input:focus{outline:3px solid #1c6b5030;border-color:var(--accent)}
+.carslabel{font-size:15px;color:var(--ink);margin-bottom:10px}
+.counter{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center}
+.counter button{height:50px;border:1px solid var(--line);background:#f7f9fc;border-radius:12px;font-size:25px;color:var(--ink)}
+.counter input{text-align:center;font-size:25px;font-weight:750}
+.hero{background:#eaf4ef;border:1px solid #cce3d7}
+.eyebrow{font-size:12px;font-weight:750;color:#416b58;letter-spacing:.08em}
+.net{font-size:36px;font-weight:800;letter-spacing:-.04em;color:#155b40;margin:3px 0}
+.sub{font-size:12px;color:var(--muted)}
+.line{display:flex;justify-content:space-between;gap:12px;margin:10px 0;font-size:14px}
+.line span:first-child{color:var(--muted)}
+.line strong{font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+h2{font-size:16px;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.settings summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary:after{content:"＋";color:var(--muted)}
+.settings[open] summary:after{content:"−"}
+.settings .grid{margin-top:16px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions button{flex:1;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;font:inherit;font-weight:650;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.net{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Payday Calculator</h1><p>SPRINGS AUTO SALES</p></header>
+
+<section class="card">
+  <label class="carslabel" for="cars">Cars sold this pay period</label>
+  <div class="counter">
+    <button type="button" id="minus" aria-label="Decrease cars">−</button>
+    <input id="cars" type="number" min="0" step="1" inputmode="numeric" value="0">
+    <button type="button" id="plus" aria-label="Increase cars">+</button>
+  </div>
+</section>
+
+<section class="card hero" aria-live="polite">
+  <div class="eyebrow">ESTIMATED TAKE-HOME PAY</div>
+  <div class="net" id="net">$0.00</div>
+  <div class="sub">After estimated tax withholding</div>
+</section>
+
+<section class="card">
+  <h2>Paycheck breakdown</h2>
+  <div class="line"><span>Base pay</span><strong id="baseOut">$625.00</strong></div>
+  <div class="line"><span id="commissionLabel">Commission (0 × $425)</span><strong id="commissionOut">$0.00</strong></div>
+  <hr>
+  <div class="line"><strong>Gross pay</strong><strong id="gross">$625.00</strong></div>
+  <h2 style="margin-top:18px">Estimated tax deductions</h2>
+  <div class="line"><span>Federal</span><strong id="fedOut">$45.50</strong></div>
+  <div class="line"><span>Colorado</span><strong id="stateOut">$27.06</strong></div>
+  <div class="line"><span>Social Security</span><strong id="ssOut">$38.75</strong></div>
+  <div class="line"><span>Medicare</span><strong id="medOut">$9.06</strong></div>
+  <hr>
+  <div class="line"><strong>Total deductions</strong><strong id="taxOut">-$120.38</strong></div>
+  <div class="line"><strong>Estimated net paycheck</strong><strong id="netSmall">$504.62</strong></div>
+</section>
+
+<section class="card">
+<details class="settings" id="settings">
+  <summary>Pay and tax settings</summary>
+  <div class="grid">
+    <div><label for="baseInput">Base per paycheck ($)</label><input id="baseInput" type="number" min="0" step="0.01" value="625"></div>
+    <div><label for="commissionInput">Commission per car ($)</label><input id="commissionInput" type="number" min="0" step="0.01" value="425"></div>
+    <div><label for="fedInput">Federal withholding (%)</label><input id="fedInput" type="number" min="0" step="0.01" value="7.28"></div>
+    <div><label for="stateInput">Colorado withholding (%)</label><input id="stateInput" type="number" min="0" step="0.01" value="4.33"></div>
+    <div><label for="ssInput">Social Security (%)</label><input id="ssInput" type="number" min="0" step="0.01" value="6.2"></div>
+    <div><label for="medInput">Medicare (%)</label><input id="medInput" type="number" min="0" step="0.01" value="1.45"></div>
+  </div>
+  <p class="note">Your settings are saved on this device. The tax percentages are estimates based on prior paycheck information, not a tax calculation. Actual payroll withholding can vary.</p>
+  <div class="actions"><button type="button" id="reset">Reset defaults</button></div>
+</details>
+</section>
+<footer>Quick estimate only · Check your actual paystub for final amounts</footer>
+</main>
+<script>
+const defaults={cars:0,base:625,commission:425,fed:7.28,state:4.33,ss:6.2,med:1.45};
+const ids=["cars","baseInput","commissionInput","fedInput","stateInput","ssInput","medInput"];
+const keyMap={cars:"cars",baseInput:"base",commissionInput:"commission",fedInput:"fed",stateInput:"state",ssInput:"ss",medInput:"med"};
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString("en-US",{style:"currency",currency:"USD"});
+function val(id){const n=Number($(id).value);return Number.isFinite(n)&&n>=0?n:0}
+function save(){const s={};ids.forEach(id=>s[keyMap[id]]=val(id));try{localStorage.setItem("springsPaydaySettings",JSON.stringify(s))}catch(e){}}
+function calculate(){
+ const cars=Math.floor(val("cars")),base=val("baseInput"),commission=val("commissionInput");
+ const gross=base+cars*commission;
+ const rates=["fedInput","stateInput","ssInput","medInput"].map(val);
+ const taxes=rates.map(r=>gross*r/100),total=taxes.reduce((a,b)=>a+b,0),net=gross-total;
+ $("baseOut").textContent=money(base);$("commissionLabel").textContent=`Commission (${cars} × ${money(commission)})`;
+ $("commissionOut").textContent=money(cars*commission);$("gross").textContent=money(gross);
+ ["fedOut","stateOut","ssOut","medOut"].forEach((id,i)=>$(id).textContent=money(taxes[i]));
+ $("taxOut").textContent="-"+money(total);$("net").textContent=money(net);$("netSmall").textContent=money(net);
+ save();
+}
+function load(){
+ try{const s=JSON.parse(localStorage.getItem("springsPaydaySettings")||"null");if(s)ids.forEach(id=>{const k=keyMap[id];if(Number.isFinite(Number(s[k])))$(id).value=s[k]})}catch(e){}
+}
+ids.forEach(id=>$(id).addEventListener("input",calculate));
+$("minus").addEventListener("click",()=>{$("cars").value=Math.max(0,val("cars")-1);calculate()});
+$("plus").addEventListener("click",()=>{$("cars").value=val("cars")+1;calculate()});
+$("reset").addEventListener("click",()=>{ids.forEach(id=>$(id).value=defaults[keyMap[id]]);calculate()});
+load();calculate();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
